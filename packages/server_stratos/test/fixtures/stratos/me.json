@@ -1,0 +1,33 @@
+{
+  "id": "01a14444-781f-7414-b39e-03c2f8843f65",
+  "email": "viewer@example.com",
+  "isServerAdmin": true,
+  "isHousehold": true,
+  "maxConcurrentStreams": 0,
+  "hasAllLibraries": true,
+  "profiles": [
+    {
+      "id": "01a14444-781e-7b4e-87c3-22652add3dd0",
+      "accountId": "01a14444-781f-7414-b39e-03c2f8843f65",
+      "householdProfileId": "01a14444-781e-7af4-8bf9-26aaad9d6812",
+      "name": "Andrej",
+      "role": "serverAdmin",
+      "hasPin": true,
+      "isKid": false,
+      "avatarUrl": "/api/v1/avatars/256/ringed-ocean.webp"
+    },
+    {
+      "id": "01a17e93-5639-7bef-af98-94ea5da1f9fe",
+      "accountId": "01a14444-781f-7414-b39e-03c2f8843f65",
+      "householdProfileId": "01a17e93-5639-7984-b6e4-9478809dff93",
+      "name": "Amelie",
+      "role": "viewer",
+      "hasPin": true,
+      "isKid": true,
+      "avatarUrl": "/api/v1/avatars/256/kids-star-island.webp"
+    }
+  ],
+  "createdAt": "2026-10-16T10:31:40.318657Z",
+  "allowsRemoteSignIn": false,
+  "isOwner": false
+}

@@ -1,0 +1,129 @@
+import 'package:flutter/material.dart';
+import 'package:get_it/get_it.dart';
+
+import '../../../preference/preference_constants.dart';
+import '../../../preference/user_preferences.dart';
+import 'loading_animation_widget.dart';
+
+class PlayerLoadingOverlay extends StatefulWidget {
+  const PlayerLoadingOverlay({
+    super.key,
+    this.label,
+    this.customImage,
+    this.customSize,
+    this.customShowText,
+  });
+
+  final String? label;
+  final LoadingAnimationImage? customImage;
+  final LoadingAnimationSize? customSize;
+  final bool? customShowText;
+
+  @override
+  State<PlayerLoadingOverlay> createState() => _PlayerLoadingOverlayState();
+}
+
+class _PlayerLoadingOverlayState extends State<PlayerLoadingOverlay>
+    with SingleTickerProviderStateMixin {
+  static const _labelGradient = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [Color(0xFFAA5CC3), Color(0xFF00A4DC)],
+  );
+
+  late final AnimationController _labelController;
+  late final Animation<double> _labelOpacity;
+  late final Animation<double> _labelScale;
+
+  @override
+  void initState() {
+    super.initState();
+    _labelController = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    )..repeat(reverse: true);
+
+    final pulseCurve = CurvedAnimation(
+      parent: _labelController,
+      curve: Curves.easeInOut,
+    );
+    _labelOpacity = Tween<double>(begin: 0.4, end: 1.0).animate(pulseCurve);
+    _labelScale = Tween<double>(begin: 0.98, end: 1.0).animate(pulseCurve);
+  }
+
+  @override
+  void dispose() {
+    _labelController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final prefs = GetIt.instance.isRegistered<UserPreferences>()
+        ? GetIt.instance<UserPreferences>()
+        : null;
+
+    final image = widget.customImage ??
+        prefs?.get(UserPreferences.loadingAnimationImage) ??
+        LoadingAnimationImage.moonfinLogo;
+
+    final sizePref = widget.customSize ??
+        prefs?.get(UserPreferences.loadingAnimationSize) ??
+        LoadingAnimationSize.medium;
+
+    final showText = widget.customShowText ??
+        prefs?.get(UserPreferences.showLoadingAnimationText) ??
+        true;
+
+    final label = widget.label?.trim();
+    final hasLabel = showText && label != null && label.isNotEmpty;
+    final uppercaseLabel = hasLabel ? label.toUpperCase() : null;
+
+    if (image == LoadingAnimationImage.none && !hasLabel) {
+      return const SizedBox.shrink();
+    }
+
+    final spacing = sizePref.labelSpacing;
+    final fontSize = sizePref.labelFontSize;
+    final letterSpacing = sizePref.labelLetterSpacing;
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        if (image != LoadingAnimationImage.none)
+          // Repaints every frame, so it gets a layer of its own.
+          RepaintBoundary(
+            child: LoadingAnimationWidget(
+              image: image,
+              size: sizePref.pixelSize,
+            ),
+          ),
+        if (hasLabel) ...[
+          if (image != LoadingAnimationImage.none) SizedBox(height: spacing),
+          FadeTransition(
+            opacity: _labelOpacity,
+            child: ScaleTransition(
+              scale: _labelScale,
+              child: ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: (bounds) {
+                  return _labelGradient.createShader(bounds);
+                },
+                child: Text(
+                  uppercaseLabel!,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: letterSpacing,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}

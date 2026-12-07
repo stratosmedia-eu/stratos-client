@@ -1,0 +1,3 @@
+PRODUCT_NAME = Stratos
+PRODUCT_BUNDLE_IDENTIFIER = org.moonfin.app
+PRODUCT_COPYRIGHT = Copyright © 2026 Stratos contributors (based on Moonfin). All rights reserved.

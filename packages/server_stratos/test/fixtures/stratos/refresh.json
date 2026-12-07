@@ -1,0 +1,8 @@
+{
+  "accessToken": "access-token",
+  "expiresAt": "2026-11-22T15:05:33.2796009Z",
+  "accountId": "01a14444-781f-7414-b39e-03c2f8843f65",
+  "role": "viewer",
+  "refreshToken": "refresh-token",
+  "refreshTokenExpiresAt": "2026-12-22T14:50:33.2790644Z"
+}
